@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111915" />
+    <meta name="description" content="A clear, evidence-linked view of BLEEP activity. Phase 1 watch-only preview." />
+    <title>BLEEP Wallet — Watch only</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23111915'/%3E%3Cpath d='M23 18h17a11 11 0 0 1 0 22H23zm0 11h17a11 11 0 0 1 0 22H23z' fill='none' stroke='%23d7f26a' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Wallet navigation">
+        <a class="brand" href="#overview" aria-label="BLEEP Wallet home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <path d="M11 7.5h10.3a7.2 7.2 0 0 1 0 14.4H11V7.5Z" stroke="currentColor" stroke-width="3.3" stroke-linejoin="round" />
+              <path d="M11 18.5h10.3a7.2 7.2 0 0 1 0 14.4H11V18.5Z" stroke="currentColor" stroke-width="3.3" stroke-linejoin="round" />
+              <circle cx="27.6" cy="8.3" r="2.2" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-word">BLEEP<span>WALLET</span></span>
+        </a>
+
+        <div class="sidebar-nav-scroll">
+          <div class="sidebar-section-label">WALLET</div>
+          <nav class="primary-nav" aria-label="Wallet">
+            <a href="#overview" data-view="overview" aria-current="page"><span class="nav-icon" data-icon="overview" aria-hidden="true"></span><span>Overview</span></a>
+            <a href="#accounts" data-view="accounts"><span class="nav-icon" data-icon="accounts" aria-hidden="true"></span><span>Addresses</span></a>
+            <a href="#activity" data-view="activity"><span class="nav-icon" data-icon="activity" aria-hidden="true"></span><span>Activity</span></a>
+          </nav>
+
+          <div class="sidebar-section-label sidebar-section-label--second">NETWORK DATA</div>
+          <nav class="primary-nav" aria-label="Network data">
+            <a href="#blocks" data-view="blocks"><span class="nav-icon" data-icon="block" aria-hidden="true"></span><span>Blocks</span></a>
+            <a href="#transactions" data-view="transactions"><span class="nav-icon" data-icon="receipt" aria-hidden="true"></span><span>Transactions</span></a>
+            <a href="#validators" data-view="validators"><span class="nav-icon" data-icon="shield" aria-hidden="true"></span><span>Validators</span></a>
+            <a href="#assets" data-view="assets"><span class="nav-icon" data-icon="database" aria-hidden="true"></span><span>Assets & supply</span></a>
+            <a href="#interchain" data-view="interchain"><span class="nav-icon" data-icon="arrow" aria-hidden="true"></span><span>Interchain</span></a>
+            <a href="#contracts" data-view="contracts"><span class="nav-icon" data-icon="database" aria-hidden="true"></span><span>Contracts</span></a>
+            <a href="#network" data-view="network"><span class="nav-icon" data-icon="server" aria-hidden="true"></span><span>Network health</span></a>
+          </nav>
+
+          <div class="sidebar-section-label sidebar-section-label--second">PREFERENCES</div>
+          <nav class="primary-nav" aria-label="Preferences">
+            <a href="#settings" data-view="settings"><span class="nav-icon" data-icon="settings" aria-hidden="true"></span><span>Settings</span></a>
+          </nav>
+        </div>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-network-card" aria-live="polite">
+          <div class="side-network-line"><span class="status-dot status-dot--demo" id="sidebar-status-dot"></span><span id="sidebar-network-label">LOCAL PREVIEW</span></div>
+          <div class="side-network-name" id="sidebar-network-name">Demo network</div>
+          <div class="side-network-meta" id="sidebar-network-meta">No explorer connected</div>
+        </div>
+        <button class="sidebar-privacy" type="button" data-view="settings">
+          <span class="privacy-icon" data-icon="shield" aria-hidden="true"></span>
+          <span><strong>Privacy first</strong><small>No keys or signing</small></span>
+          <span class="privacy-arrow" data-icon="arrow-right" aria-hidden="true"></span>
+        </button>
+        <div class="sidebar-user">
+          <div class="user-avatar" aria-hidden="true">B</div>
+          <div class="sidebar-user-copy"><strong>Local session</strong><span>Watch-only workspace</span></div>
+          <span class="user-menu-dot" aria-hidden="true">···</span>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="topbar-context">
+            <span class="topbar-eyebrow">BLEEP WALLET <span>/</span> WATCH-ONLY</span>
+            <div class="topbar-network-row">
+              <span class="topbar-network-pill"><span class="status-dot status-dot--demo" id="topbar-status-dot"></span><span id="topbar-network-status">Demo data</span></span>
+              <span class="topbar-network-separator" aria-hidden="true">·</span>
+              <span class="topbar-chain-id" id="topbar-chain-id">Local sample environment</span>
+            </div>
+          </div>
+          <form id="global-search-form" class="global-search" role="search">
+            <span data-icon="hash" aria-hidden="true"></span>
+            <input id="global-search" type="search" name="q" autocomplete="off" spellcheck="false" placeholder="Search height, hash or BLEEP address" aria-label="Search network data" />
+            <kbd>↵</kbd>
+          </form>
+          <div class="topbar-actions">
+            <button class="icon-button" type="button" data-action="refresh" aria-label="Refresh network and account data" title="Refresh data"><span data-icon="refresh" aria-hidden="true"></span></button>
+            <button class="button button-primary button-add" type="button" data-action="open-watch-dialog"><span data-icon="plus" aria-hidden="true"></span><span>Watch address</span></button>
+            <a class="topbar-avatar" href="#settings" aria-label="Open settings">B</a>
+          </div>
+        </header>
+
+        <div id="global-notice" class="global-notice" role="status" aria-live="polite" hidden></div>
+        <main id="main-content" class="main-content" tabindex="-1"></main>
+        <footer class="app-footer"><span>BLEEP Wallet · Read-only integrations</span><span>Public addresses only <i aria-hidden="true">·</i> no signing or submission</span></footer>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#overview" data-view="overview" aria-current="page"><span data-icon="overview" aria-hidden="true"></span><small>Home</small></a>
+      <a href="#blocks" data-view="blocks"><span data-icon="block" aria-hidden="true"></span><small>Blocks</small></a>
+      <a href="#transactions" data-view="transactions"><span data-icon="receipt" aria-hidden="true"></span><small>Txs</small></a>
+      <a href="#activity" data-view="activity"><span data-icon="activity" aria-hidden="true"></span><small>Activity</small></a>
+      <a href="#accounts" data-view="accounts"><span data-icon="accounts" aria-hidden="true"></span><small>Addresses</small></a>
+      <a href="#validators" data-view="validators"><span data-icon="shield" aria-hidden="true"></span><small>Validators</small></a>
+      <a href="#assets" data-view="assets"><span data-icon="database" aria-hidden="true"></span><small>Assets</small></a>
+      <a href="#interchain" data-view="interchain"><span data-icon="arrow" aria-hidden="true"></span><small>Connect</small></a>
+      <a href="#contracts" data-view="contracts"><span data-icon="database" aria-hidden="true"></span><small>Contracts</small></a>
+      <a href="#network" data-view="network"><span data-icon="server" aria-hidden="true"></span><small>Health</small></a>
+      <a href="#settings" data-view="settings"><span data-icon="settings" aria-hidden="true"></span><small>Settings</small></a>
+    </nav>
+
+    <dialog id="watch-dialog" class="modal modal-watch" aria-labelledby="watch-dialog-title">
+      <div class="modal-header">
+        <div><span class="modal-kicker">PUBLIC ADDRESS ONLY</span><h2 id="watch-dialog-title">Watch an address</h2></div>
+        <button class="modal-close" type="button" data-action="close-dialog" data-dialog="watch-dialog" aria-label="Close dialog"><span data-icon="close" aria-hidden="true"></span></button>
+      </div>
+      <p class="modal-intro">Add a public BLEEP address to monitor its balance and indexed activity. No recovery phrase or key is needed.</p>
+      <form id="watch-form" novalidate>
+        <label class="field-label" for="watch-address">BLEEP address</label>
+        <div class="field-wrap"><span class="field-leading-icon" data-icon="address" aria-hidden="true"></span><input id="watch-address" name="address" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="46" placeholder="BLEEP1… or BLEEP2…" aria-describedby="watch-address-hint watch-address-error" required /></div>
+        <p id="watch-address-hint" class="field-hint">BLEEP-v1 defines BLEEP1 and BLEEP2 addresses (40 hexadecimal characters). BLEEPScan account indexing currently accepts BLEEP1; BLEEP2 lookups use the configured node RPC.</p>
+        <p id="watch-address-error" class="field-error" role="alert" hidden></p>
+        <label class="field-label field-label--spaced" for="watch-label">Label <span>(optional)</span></label>
+        <input id="watch-label" name="label" type="text" maxlength="32" placeholder="e.g. Savings address" />
+        <div class="dialog-note"><span data-icon="info" aria-hidden="true"></span><span>Watched addresses are saved in this browser's local storage. They are public information and are not encrypted.</span></div>
+        <div class="modal-actions"><button class="button button-quiet" type="button" data-action="close-dialog" data-dialog="watch-dialog">Cancel</button><button class="button button-primary" type="submit"><span data-icon="plus" aria-hidden="true"></span> Add address</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="receive-dialog" class="modal modal-receive" aria-labelledby="receive-dialog-title">
+      <div class="modal-header">
+        <div><span class="modal-kicker">PUBLIC ADDRESS</span><h2 id="receive-dialog-title">Address details</h2></div>
+        <button class="modal-close" type="button" data-action="close-dialog" data-dialog="receive-dialog" aria-label="Close dialog"><span data-icon="close" aria-hidden="true"></span></button>
+      </div>
+      <div class="receive-network"><span class="network-mark" aria-hidden="true">B</span><div><strong id="receive-network-name">BLEEP</strong><span id="receive-network-id">Network not confirmed</span></div><span class="watch-chip">WATCH ONLY</span></div>
+      <p class="receive-address-label">Full address</p>
+      <code id="receive-address" class="receive-address"></code>
+      <p class="receive-disclaimer">Only share this public address with someone who needs to look it up. This preview can display an address, but it cannot initiate a transfer or confirm a payment.</p>
+      <div class="modal-actions"><button class="button button-quiet" type="button" data-action="close-dialog" data-dialog="receive-dialog">Close</button><button class="button button-primary" type="button" data-action="copy-receive"><span data-icon="copy" aria-hidden="true"></span> Copy address</button></div>
+    </dialog>
+
+    <dialog id="passport-dialog" class="modal modal-passport" aria-labelledby="passport-dialog-title">
+      <div class="modal-header">
+        <div><span class="modal-kicker">EVIDENCE VIEW · WATCH ONLY</span><h2 id="passport-dialog-title">Transaction passport</h2></div>
+        <button class="modal-close" type="button" data-action="close-dialog" data-dialog="passport-dialog" aria-label="Close dialog"><span data-icon="close" aria-hidden="true"></span></button>
+      </div>
+      <div id="passport-content"></div>
+    </dialog>
+
+    <dialog id="detail-dialog" class="modal modal-detail" aria-labelledby="detail-dialog-title">
+      <div class="modal-header">
+        <div><span class="modal-kicker" id="detail-dialog-kicker">READ-ONLY SOURCE DETAIL</span><h2 id="detail-dialog-title">Network record</h2></div>
+        <button class="modal-close" type="button" data-action="close-dialog" data-dialog="detail-dialog" aria-label="Close detail dialog"><span data-icon="close" aria-hidden="true"></span></button>
+      </div>
+      <div id="detail-content"></div>
+    </dialog>
+
+    <dialog id="confirm-dialog" class="modal modal-confirm" aria-labelledby="confirm-dialog-title">
+      <div class="modal-header">
+        <div><span class="modal-kicker">LOCAL DEVICE</span><h2 id="confirm-dialog-title">Remove watched address?</h2></div>
+        <button class="modal-close" type="button" data-action="close-dialog" data-dialog="confirm-dialog" aria-label="Close dialog"><span data-icon="close" aria-hidden="true"></span></button>
+      </div>
+      <p id="confirm-dialog-copy" class="modal-intro">This removes the saved public address from this browser only. It does not delete anything on-chain.</p>
+      <div class="modal-actions"><button class="button button-quiet" type="button" data-action="close-dialog" data-dialog="confirm-dialog">Keep address</button><button class="button button-danger" type="button" data-action="confirm-remove">Remove address</button></div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
